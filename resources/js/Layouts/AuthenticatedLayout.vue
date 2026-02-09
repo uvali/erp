@@ -98,6 +98,23 @@ const showMobileMenu = ref(false);
                                 <MenuItems class="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
                                     <MenuItem v-slot="{ active }">
                                         <Link
+                                            :href="route('profile.edit')"
+                                            :class="[active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700']"
+                                        >
+                                            Profilul Meu
+                                        </Link>
+                                    </MenuItem>
+                                    <MenuItem v-if="user?.role === 'admin'" v-slot="{ active }">
+                                        <Link
+                                            :href="route('users.index')"
+                                            :class="[active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700']"
+                                        >
+                                            Gestionare Utilizatori
+                                        </Link>
+                                    </MenuItem>
+                                    <div class="border-t border-gray-100"></div>
+                                    <MenuItem v-slot="{ active }">
+                                        <Link
                                             :href="route('logout')"
                                             method="post"
                                             as="button"
@@ -149,6 +166,19 @@ const showMobileMenu = ref(false);
                         </div>
                     </div>
                     <div class="mt-3 space-y-1">
+                        <Link
+                            :href="route('profile.edit')"
+                            class="block px-4 py-2 text-base font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+                        >
+                            Profilul Meu
+                        </Link>
+                        <Link
+                            v-if="user?.role === 'admin'"
+                            :href="route('users.index')"
+                            class="block px-4 py-2 text-base font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+                        >
+                            Gestionare Utilizatori
+                        </Link>
                         <Link
                             :href="route('logout')"
                             method="post"
