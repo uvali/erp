@@ -13,6 +13,8 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PlatformController;
+use App\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
 // Guest routes
@@ -48,11 +50,13 @@ Route::middleware('auth')->group(function () {
     Route::resource('contributions', ContributionController::class);
 
     // Services
-    Route::get('services/subscriptions', [ServiceController::class, 'subscriptions'])->name('services.subscriptions');
-    Route::post('services/subscriptions', [ServiceController::class, 'storeSubscription'])->name('services.subscriptions.store');
-    Route::get('services/platforms', [ServiceController::class, 'platforms'])->name('services.platforms');
-    Route::post('services/platforms', [ServiceController::class, 'storePlatform'])->name('services.platforms.store');
     Route::resource('services', ServiceController::class);
+
+    // Platforms
+    Route::resource('platforms', PlatformController::class);
+
+    // Subscriptions
+    Route::resource('subscriptions', SubscriptionController::class);
 
     // Resources
     Route::get('resources/categories', [ResourceController::class, 'categories'])->name('resources.categories');

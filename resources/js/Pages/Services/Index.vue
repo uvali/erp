@@ -2,8 +2,9 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import Pagination from '@/Components/Pagination.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
+import SecondaryButton from '@/Components/SecondaryButton.vue';
 import { Head, Link } from '@inertiajs/vue3';
-import { PlusIcon, CogIcon, CreditCardIcon } from '@heroicons/vue/24/outline';
+import { PlusIcon, GlobeAltIcon, CreditCardIcon } from '@heroicons/vue/24/outline';
 
 const props = defineProps({ services: Object, platforms: Array, filters: Object });
 
@@ -18,9 +19,12 @@ const typeLabels = { internal: 'Intern', external: 'Extern', both: 'Ambele' };
     <AuthenticatedLayout>
         <template #header>
             <div class="flex items-center justify-between">
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">Servicii și Platforme</h2>
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">Servicii</h2>
                 <div class="flex gap-2">
-                    <Link :href="route('services.subscriptions')">
+                    <Link :href="route('platforms.index')">
+                        <SecondaryButton><GlobeAltIcon class="h-4 w-4 mr-2" />Platforme</SecondaryButton>
+                    </Link>
+                    <Link :href="route('subscriptions.index')">
                         <SecondaryButton><CreditCardIcon class="h-4 w-4 mr-2" />Abonamente</SecondaryButton>
                     </Link>
                     <Link :href="route('services.create')">
@@ -69,25 +73,6 @@ const typeLabels = { internal: 'Intern', external: 'Extern', both: 'Ambele' };
                 <Pagination :links="services.links" />
             </div>
 
-            <!-- Platforms -->
-            <div class="bg-white shadow rounded-lg p-6">
-                <h3 class="text-lg font-medium text-gray-900 mb-4">Platforme</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div v-for="platform in platforms" :key="platform.id" class="border rounded-lg p-4">
-                        <div class="flex items-center justify-between mb-2">
-                            <h4 class="font-medium text-gray-900">{{ platform.name }}</h4>
-                            <span :class="[statusColors[platform.status], 'px-2 py-1 text-xs rounded-full']">{{ statusLabels[platform.status] }}</span>
-                        </div>
-                        <p class="text-sm text-gray-500 mb-2">{{ platform.type }}</p>
-                        <a v-if="platform.url" :href="platform.url" target="_blank" class="text-sm text-indigo-600 hover:underline">{{ platform.url }}</a>
-                    </div>
-                </div>
-            </div>
         </div>
     </AuthenticatedLayout>
 </template>
-
-<script>
-import SecondaryButton from '@/Components/SecondaryButton.vue';
-export default { components: { SecondaryButton } };
-</script>

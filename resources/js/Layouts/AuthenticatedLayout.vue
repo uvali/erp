@@ -33,7 +33,7 @@ const navigation = [
     { name: 'Sponsori', href: route('sponsors.index'), icon: UserGroupIcon, current: route().current('sponsors.*') },
     { name: 'Contracte', href: route('contracts.index'), icon: DocumentTextIcon, current: route().current('contracts.*') },
     { name: 'Contribuții', href: route('contributions.index'), icon: CurrencyDollarIcon, current: route().current('contributions.*') },
-    { name: 'Servicii', href: route('services.index'), icon: CogIcon, current: route().current('services.*') },
+    { name: 'Servicii', href: route('services.index'), icon: CogIcon, current: route().current('services.*') || route().current('platforms.*') || route().current('subscriptions.*') },
     { name: 'Resurse', href: route('resources.index'), icon: FolderIcon, current: route().current('resources.*') },
     { name: 'HR', href: route('employees.index'), icon: UsersIcon, current: route().current('employees.*') || route().current('teams.*') || route().current('hr.*') },
     { name: 'Sarcini', href: route('tasks.index'), icon: ClipboardDocumentListIcon, current: route().current('tasks.*') },
