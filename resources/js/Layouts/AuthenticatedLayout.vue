@@ -1,6 +1,6 @@
 <script setup>
-import { ref, computed } from 'vue';
-import { Link, usePage } from '@inertiajs/vue3';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { Link, usePage, router } from '@inertiajs/vue3';
 import {
     Menu,
     MenuButton,
@@ -40,10 +40,22 @@ const navigation = [
 ];
 
 const showMobileMenu = ref(false);
+
+const isLoading = ref(false);
+
+onMounted(() => {
+    router.on('start', () => isLoading.value = true);
+    router.on('finish', () => isLoading.value = false);
+});
 </script>
 
 <template>
     <div class="min-h-screen bg-gray-100">
+        <!-- Loading Progress Bar -->
+        <div v-if="isLoading" class="fixed top-0 left-0 right-0 z-50 h-1 bg-indigo-200 overflow-hidden">
+            <div class="h-full w-1/3 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 loading-bar-animation"></div>
+        </div>
+
         <!-- Navigation -->
         <Disclosure as="nav" class="bg-white shadow-sm" v-slot="{ open }">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -125,12 +125,19 @@ const contributionStatusLabels = {
                             </p>
                         </div>
                     </div>
-                    <div class="w-full bg-gray-200 rounded-full h-6">
+                    <div class="relative w-full bg-gray-200 rounded-full h-10 shadow-inner overflow-hidden">
                         <div
-                            class="h-6 rounded-full transition-all duration-500"
-                            :class="contract.progress_percentage >= 100 ? 'bg-green-500' : 'bg-indigo-500'"
-                            :style="{ width: Math.min(contract.progress_percentage, 100) + '%' }"
-                        ></div>
+                            class="h-10 rounded-full transition-all duration-500 flex items-center justify-end pr-3"
+                            :class="contract.progress_percentage >= 100 ? 'bg-gradient-to-r from-green-400 to-green-600' : 'bg-gradient-to-r from-indigo-400 to-indigo-600'"
+                            :style="{ width: Math.max(Math.min(contract.progress_percentage, 100), 8) + '%' }"
+                        >
+                            <span v-if="contract.progress_percentage >= 15" class="text-white font-bold text-sm drop-shadow">
+                                {{ contract.progress_percentage }}%
+                            </span>
+                        </div>
+                        <span v-if="contract.progress_percentage < 15" class="absolute inset-0 flex items-center justify-center text-gray-600 font-bold text-sm">
+                            {{ contract.progress_percentage }}%
+                        </span>
                     </div>
                 </div>
             </div>
