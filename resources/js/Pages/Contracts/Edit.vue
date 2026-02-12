@@ -281,9 +281,18 @@ const paymentOptions = [
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <InputLabel for="document" value="Document Contract (PDF)" />
-                                <p v-if="contract.document_path" class="text-sm text-gray-500 mb-2">
-                                    Document existent: {{ contract.document_path.split('/').pop() }}
-                                </p>
+                                <div v-if="contract.document_path" class="mb-2">
+                                    <a
+                                        :href="`/storage/${contract.document_path}`"
+                                        target="_blank"
+                                        class="inline-flex items-center text-sm text-indigo-600 hover:text-indigo-800"
+                                    >
+                                        <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        Descarcă: {{ contract.document_path.split('/').pop() }}
+                                    </a>
+                                </div>
                                 <input
                                     id="document"
                                     type="file"
@@ -291,6 +300,7 @@ const paymentOptions = [
                                     accept=".pdf,.doc,.docx"
                                     class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
                                 />
+                                <p class="mt-1 text-xs text-gray-400">Încarcă un fișier nou pentru a înlocui documentul existent</p>
                             </div>
 
                             <div>

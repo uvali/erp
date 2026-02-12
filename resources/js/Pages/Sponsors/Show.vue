@@ -262,9 +262,12 @@ const statusColors = {
                 <div class="px-4 py-5 sm:p-6">
                     <div v-if="sponsor.contributions?.length" class="space-y-4">
                         <div v-for="contribution in sponsor.contributions" :key="contribution.id" class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
-                            <div>
+                            <div class="flex-1 min-w-0 mr-4">
                                 <p class="font-medium">{{ contribution.contribution_type?.name }}</p>
                                 <p class="text-sm text-gray-500">{{ formatDate(contribution.contribution_date) }}</p>
+                                <p v-if="contribution.description" class="text-sm text-gray-700 mt-1 truncate" :title="contribution.description">
+                                    {{ contribution.description }}
+                                </p>
                                 <p v-if="contribution.contract" class="text-xs text-indigo-600 mt-1">
                                     Contract: {{ contribution.contract.contract_number }}
                                 </p>
@@ -272,8 +275,9 @@ const statusColors = {
                                     ⚠ Fără contract asociat
                                 </p>
                             </div>
-                            <div class="text-right">
-                                <p class="font-semibold text-green-600">{{ formatCurrency(contribution.amount, contribution.currency) }}</p>
+                            <div class="text-right flex-shrink-0">
+                                <p v-if="contribution.amount" class="font-semibold text-green-600">{{ formatCurrency(contribution.amount, contribution.currency) }}</p>
+                                <p v-else class="text-sm text-gray-500 italic">În natură</p>
                                 <Link :href="route('contributions.show', contribution.id)" class="text-sm text-indigo-600 hover:underline">
                                     Vezi detalii
                                 </Link>

@@ -91,7 +91,9 @@ class ContractController extends Controller
 
     public function show(Contract $contract): Response
     {
-        $contract->load(['sponsor', 'contributions.contributionType', 'createdBy']);
+        $contract->load(['sponsor', 'contributions' => function ($query) {
+            $query->with('contributionType')->latest('contribution_date');
+        }, 'createdBy']);
 
         return Inertia::render('Contracts/Show', [
             'contract' => $contract,

@@ -37,6 +37,11 @@ const formatDate = (date) => {
 };
 
 const statusLabels = { pending: 'În așteptare', received: 'Primită', cancelled: 'Anulată' };
+
+const truncateText = (text, maxLength = 25) => {
+    if (!text) return '-';
+    return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+};
 const statusColors = {
     pending: 'bg-yellow-100 text-yellow-800',
     received: 'bg-green-100 text-green-800',
@@ -92,47 +97,54 @@ const statusColors = {
 
             <!-- Table -->
             <div class="bg-white shadow rounded-lg overflow-hidden">
-                <table class="min-w-full divide-y divide-gray-200">
+                <table class="min-w-full divide-y divide-gray-200 table-fixed">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Referință</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Sponsor</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tip</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Sumă</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Data</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                            <th class="relative px-6 py-3"><span class="sr-only">Acțiuni</span></th>
+                            <th class="pl-4 pr-2 py-3 text-left text-xs font-medium text-gray-500 uppercase w-28">Referință</th>
+                            <th class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase w-36">Sponsor</th>
+                            <th class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase w-28">Tip</th>
+                            <th class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase">Descriere</th>
+                            <th class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase w-28">Sumă</th>
+                            <th class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase w-24">Data</th>
+                            <th class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase w-28">Status</th>
+                            <th class="relative pl-2 pr-4 py-3 w-32"><span class="sr-only">Acțiuni</span></th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         <tr v-for="contribution in contributions.data" :key="contribution.id" class="hover:bg-gray-50">
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            <td class="pl-4 pr-2 py-4 text-sm font-medium text-gray-900 truncate">
                                 {{ contribution.reference_number }}
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            <td class="px-2 py-4 text-sm text-gray-900 truncate">
                                 {{ contribution.sponsor?.name || 'Anonim' }}
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            <td class="px-2 py-4 text-sm text-gray-500 truncate">
                                 {{ contribution.contribution_type?.name }}
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-green-600">
-                                {{ formatCurrency(contribution.amount, contribution.currency) }}
+                            <td class="px-2 py-4 text-sm text-gray-500">
+                                <span class="cursor-help" :title="contribution.description">
+                                    {{ truncateText(contribution.description, 25) }}
+                                </span>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            <td class="px-2 py-4 text-sm font-medium truncate">
+                                <span v-if="contribution.amount" class="text-green-600">{{ formatCurrency(contribution.amount, contribution.currency) }}</span>
+                                <span v-else class="text-gray-500 italic">În natură</span>
+                            </td>
+                            <td class="px-2 py-4 text-sm text-gray-500">
                                 {{ formatDate(contribution.contribution_date) }}
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-2 py-4">
                                 <span :class="[statusColors[contribution.status], 'px-2 inline-flex text-xs leading-5 font-semibold rounded-full']">
                                     {{ statusLabels[contribution.status] }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                <Link :href="route('contributions.show', contribution.id)" class="text-indigo-600 hover:text-indigo-900 mr-3">Vezi</Link>
+                            <td class="pl-2 pr-4 py-4 text-right text-sm font-medium">
+                                <Link :href="route('contributions.show', contribution.id)" class="text-indigo-600 hover:text-indigo-900 mr-2">Vezi</Link>
                                 <Link :href="route('contributions.edit', contribution.id)" class="text-indigo-600 hover:text-indigo-900">Editează</Link>
                             </td>
                         </tr>
                         <tr v-if="contributions.data.length === 0">
-                            <td colspan="7" class="px-6 py-4 text-center text-gray-500">Nu există contribuții.</td>
+                            <td colspan="8" class="px-6 py-4 text-center text-gray-500">Nu există contribuții.</td>
                         </tr>
                     </tbody>
                 </table>
