@@ -37,10 +37,6 @@ return new class extends Migration
             $table->softDeletes();
         });
 
-        // Add contract_id to contributions
-        Schema::table('contributions', function (Blueprint $table) {
-            $table->foreignId('contract_id')->nullable()->after('sponsor_id')->constrained()->onDelete('set null');
-        });
     }
 
     /**
@@ -48,11 +44,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('contributions', function (Blueprint $table) {
-            $table->dropForeign(['contract_id']);
-            $table->dropColumn('contract_id');
-        });
-
         Schema::dropIfExists('contracts');
     }
 };

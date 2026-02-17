@@ -36,6 +36,7 @@ return new class extends Migration
         Schema::create('contributions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('sponsor_id')->nullable()->constrained()->onDelete('set null');
+            $table->foreignId('contract_id')->nullable()->constrained()->onDelete('set null');
             $table->foreignId('contribution_type_id')->constrained()->onDelete('restrict');
             $table->foreignId('payment_method_id')->nullable()->constrained()->onDelete('set null');
             $table->string('reference_number')->unique()->nullable();
