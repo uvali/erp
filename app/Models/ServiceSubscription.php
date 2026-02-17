@@ -50,6 +50,6 @@ class ServiceSubscription extends Model
         if (!$this->end_date) {
             return false;
         }
-        return $this->end_date->diffInDays(now()) <= $days;
+        return abs($this->end_date->diffInDays(now())) <= $days;
     }
 }
