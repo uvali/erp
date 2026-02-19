@@ -111,6 +111,28 @@ class PlatformControllerTest extends TestCase
             );
     }
 
+    public function test_guests_cannot_access_show_edit_update_destroy(): void
+    {
+        $platform = Platform::factory()->create();
+
+        $this->get(route('platforms.show', $platform))->assertRedirect(route('login'));
+        $this->get(route('platforms.edit', $platform))->assertRedirect(route('login'));
+        $this->put(route('platforms.update', $platform))->assertRedirect(route('login'));
+        $this->delete(route('platforms.destroy', $platform))->assertRedirect(route('login'));
+    }
+
+    public function test_index_paginates_at_15(): void
+    {
+        Platform::factory()->count(20)->create();
+
+        $this->actingAs($this->user)
+            ->get(route('platforms.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) =>
+                $page->has('platforms.data', 15)
+            );
+    }
+
     // ── Create ─────────────────────────────────────────────────
 
     public function test_create_displays_form(): void
@@ -266,6 +288,29 @@ class PlatformControllerTest extends TestCase
             'type' => 'social_media',
             'status' => 'maintenance',
         ]);
+    }
+
+    public function test_update_validates_required_fields(): void
+    {
+        $platform = Platform::factory()->create();
+
+        $this->actingAs($this->user)
+            ->put(route('platforms.update', $platform), [])
+            ->assertSessionHasErrors(['name', 'type', 'status']);
+    }
+
+    public function test_update_validates_url_format(): void
+    {
+        $platform = Platform::factory()->create();
+
+        $this->actingAs($this->user)
+            ->put(route('platforms.update', $platform), [
+                'name' => 'Test',
+                'type' => 'website',
+                'status' => 'active',
+                'url' => 'not-a-url',
+            ])
+            ->assertSessionHasErrors('url');
     }
 
     // ── Destroy ────────────────────────────────────────────────

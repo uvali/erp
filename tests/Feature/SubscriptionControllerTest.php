@@ -35,7 +35,29 @@ class SubscriptionControllerTest extends TestCase
         $this->post(route('subscriptions.store'))->assertRedirect(route('login'));
     }
 
+    public function test_guests_cannot_access_show_edit_update_destroy(): void
+    {
+        $subscription = ServiceSubscription::factory()->create();
+
+        $this->get(route('subscriptions.show', $subscription))->assertRedirect(route('login'));
+        $this->get(route('subscriptions.edit', $subscription))->assertRedirect(route('login'));
+        $this->put(route('subscriptions.update', $subscription))->assertRedirect(route('login'));
+        $this->delete(route('subscriptions.destroy', $subscription))->assertRedirect(route('login'));
+    }
+
     // ── Index ──────────────────────────────────────────────────
+
+    public function test_index_paginates_at_15(): void
+    {
+        ServiceSubscription::factory()->count(20)->create();
+
+        $this->actingAs($this->user)
+            ->get(route('subscriptions.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) =>
+                $page->has('subscriptions.data', 15)
+            );
+    }
 
     public function test_index_displays_subscriptions_with_stats(): void
     {
@@ -310,6 +332,36 @@ class SubscriptionControllerTest extends TestCase
             ->assertSessionHasErrors('platform_id');
     }
 
+    public function test_store_validates_currency_size(): void
+    {
+        $this->actingAs($this->user)
+            ->post(route('subscriptions.store'), [
+                'name' => 'Test',
+                'provider' => 'Test',
+                'cost' => 10,
+                'currency' => 'INVALID',
+                'billing_cycle' => 'monthly',
+                'start_date' => '2025-01-01',
+                'status' => 'active',
+            ])
+            ->assertSessionHasErrors('currency');
+    }
+
+    public function test_store_validates_cost_minimum(): void
+    {
+        $this->actingAs($this->user)
+            ->post(route('subscriptions.store'), [
+                'name' => 'Test',
+                'provider' => 'Test',
+                'cost' => -10,
+                'currency' => 'RON',
+                'billing_cycle' => 'monthly',
+                'start_date' => '2025-01-01',
+                'status' => 'active',
+            ])
+            ->assertSessionHasErrors('cost');
+    }
+
     // ── Show ───────────────────────────────────────────────────
 
     public function test_show_displays_subscription_with_relations(): void
@@ -372,6 +424,23 @@ class SubscriptionControllerTest extends TestCase
             'cost' => 99,
             'billing_cycle' => 'yearly',
         ]);
+    }
+
+    public function test_update_validates_same_rules_as_store(): void
+    {
+        $subscription = ServiceSubscription::factory()->create();
+
+        $this->actingAs($this->user)
+            ->put(route('subscriptions.update', $subscription), [])
+            ->assertSessionHasErrors([
+                'name',
+                'provider',
+                'cost',
+                'currency',
+                'billing_cycle',
+                'start_date',
+                'status',
+            ]);
     }
 
     // ── Destroy ────────────────────────────────────────────────

@@ -30,6 +30,16 @@ class ServiceControllerTest extends TestCase
         $this->post(route('services.store'))->assertRedirect(route('login'));
     }
 
+    public function test_guests_cannot_access_show_edit_update_destroy(): void
+    {
+        $service = Service::factory()->create();
+
+        $this->get(route('services.show', $service))->assertRedirect(route('login'));
+        $this->get(route('services.edit', $service))->assertRedirect(route('login'));
+        $this->put(route('services.update', $service))->assertRedirect(route('login'));
+        $this->delete(route('services.destroy', $service))->assertRedirect(route('login'));
+    }
+
     // ── Index ──────────────────────────────────────────────────
 
     public function test_index_displays_services_with_platforms(): void
@@ -209,6 +219,36 @@ class ServiceControllerTest extends TestCase
                 'currency' => 'INVALID',
             ])
             ->assertSessionHasErrors('currency');
+    }
+
+    public function test_store_allows_null_cost(): void
+    {
+        $this->actingAs($this->user)
+            ->post(route('services.store'), [
+                'name' => 'Serviciu Gratuit',
+                'type' => 'internal',
+                'status' => 'active',
+                'currency' => 'RON',
+            ])
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('services', [
+            'name' => 'Serviciu Gratuit',
+            'cost' => null,
+        ]);
+    }
+
+    public function test_store_validates_cost_minimum(): void
+    {
+        $this->actingAs($this->user)
+            ->post(route('services.store'), [
+                'name' => 'Test',
+                'type' => 'internal',
+                'status' => 'active',
+                'currency' => 'RON',
+                'cost' => -5,
+            ])
+            ->assertSessionHasErrors('cost');
     }
 
     // ── Show ───────────────────────────────────────────────────
