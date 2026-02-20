@@ -60,6 +60,9 @@ Route::middleware('auth')->group(function () {
 
     // Resources
     Route::get('resources/categories', [ResourceController::class, 'categories'])->name('resources.categories');
+    Route::post('resources/categories', [ResourceController::class, 'storeCategory'])->name('resources.categories.store');
+    Route::put('resources/categories/{category}', [ResourceController::class, 'updateCategory'])->name('resources.categories.update');
+    Route::delete('resources/categories/{category}', [ResourceController::class, 'destroyCategory'])->name('resources.categories.destroy');
     Route::post('resources/{resource}/allocate', [ResourceController::class, 'allocate'])->name('resources.allocate');
     Route::resource('resources', ResourceController::class);
 
@@ -68,6 +71,7 @@ Route::middleware('auth')->group(function () {
     Route::post('hr/leaves', [EmployeeController::class, 'storeLeave'])->name('hr.leaves.store');
     Route::post('hr/leaves/{leave}/approve', [EmployeeController::class, 'approveLeave'])->name('hr.leaves.approve');
     Route::post('hr/leaves/{leave}/reject', [EmployeeController::class, 'rejectLeave'])->name('hr.leaves.reject');
+    Route::get('hr/employees', fn () => redirect()->route('employees.index'))->name('hr.employees.redirect');
     Route::resource('employees', EmployeeController::class);
 
     // HR - Teams
@@ -78,6 +82,9 @@ Route::middleware('auth')->group(function () {
     // Tasks
     Route::get('tasks/kanban', [TaskController::class, 'kanban'])->name('tasks.kanban');
     Route::get('tasks/categories', [TaskController::class, 'categories'])->name('tasks.categories');
+    Route::post('tasks/categories', [TaskController::class, 'storeCategory'])->name('tasks.categories.store');
+    Route::put('tasks/categories/{category}', [TaskController::class, 'updateCategory'])->name('tasks.categories.update');
+    Route::delete('tasks/categories/{category}', [TaskController::class, 'destroyCategory'])->name('tasks.categories.destroy');
     Route::patch('tasks/{task}/status', [TaskController::class, 'updateStatus'])->name('tasks.update-status');
     Route::post('tasks/{task}/comments', [TaskController::class, 'addComment'])->name('tasks.comments.store');
     Route::resource('tasks', TaskController::class);

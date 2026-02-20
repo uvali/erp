@@ -9,6 +9,7 @@ use App\Models\Team;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -219,5 +220,68 @@ class TaskController extends Controller
         return Inertia::render('Tasks/Categories', [
             'categories' => $categories,
         ]);
+    }
+
+    public function storeCategory(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'color' => 'nullable|string|max:20',
+            'description' => 'nullable|string',
+            'is_active' => 'boolean',
+        ]);
+
+        $validated['slug'] = Str::slug($validated['name']);
+
+        // Ensure unique slug
+        $originalSlug = $validated['slug'];
+        $counter = 1;
+        while (TaskCategory::where('slug', $validated['slug'])->exists()) {
+            $validated['slug'] = $originalSlug . '-' . $counter;
+            $counter++;
+        }
+
+        TaskCategory::create($validated);
+
+        return redirect()->route('tasks.categories')
+            ->with('success', 'Categorie creată cu succes.');
+    }
+
+    public function updateCategory(Request $request, TaskCategory $category): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'color' => 'nullable|string|max:20',
+            'description' => 'nullable|string',
+            'is_active' => 'boolean',
+        ]);
+
+        $validated['slug'] = Str::slug($validated['name']);
+
+        // Ensure unique slug (excluding current category)
+        $originalSlug = $validated['slug'];
+        $counter = 1;
+        while (TaskCategory::where('slug', $validated['slug'])->where('id', '!=', $category->id)->exists()) {
+            $validated['slug'] = $originalSlug . '-' . $counter;
+            $counter++;
+        }
+
+        $category->update($validated);
+
+        return redirect()->route('tasks.categories')
+            ->with('success', 'Categorie actualizată cu succes.');
+    }
+
+    public function destroyCategory(TaskCategory $category): RedirectResponse
+    {
+        if ($category->tasks()->count() > 0) {
+            return redirect()->route('tasks.categories')
+                ->with('error', 'Nu se poate șterge o categorie care are sarcini asociate.');
+        }
+
+        $category->delete();
+
+        return redirect()->route('tasks.categories')
+            ->with('success', 'Categorie ștearsă cu succes.');
     }
 }

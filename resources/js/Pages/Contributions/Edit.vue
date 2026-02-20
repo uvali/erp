@@ -69,6 +69,13 @@ const requiresContract = computed(() => {
     return isSponsorship.value && !form.contract_id;
 });
 
+// Check if the selected contribution type is financial (requires amount)
+const isFinancial = computed(() => {
+    if (!form.contribution_type_id) return false;
+    const type = props.contributionTypes.find(t => t.id == form.contribution_type_id);
+    return type?.category === 'financial';
+});
+
 const submit = () => {
     form.put(route('contributions.update', props.contribution.id));
 };
@@ -137,8 +144,11 @@ const submit = () => {
                         </div>
 
                         <div>
-                            <InputLabel for="amount" value="Sumă" />
-                            <TextInput id="amount" v-model="form.amount" type="number" step="0.01" min="0" class="mt-1 block w-full" />
+                            <InputLabel for="amount" :value="isFinancial ? 'Suma *' : 'Suma'" />
+                            <TextInput id="amount" v-model="form.amount" type="number" step="0.01" min="0" class="mt-1 block w-full" :required="isFinancial" />
+                            <p v-if="isFinancial && !form.amount" class="mt-1 text-sm text-orange-600">
+                                Contributiile financiare necesita obligatoriu o suma.
+                            </p>
                             <InputError :message="form.errors.amount" class="mt-2" />
                         </div>
 

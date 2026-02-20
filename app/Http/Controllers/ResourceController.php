@@ -8,6 +8,7 @@ use App\Models\ResourceAllocation;
 use App\Models\Team;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -162,5 +163,68 @@ class ResourceController extends Controller
         return Inertia::render('Resources/Categories', [
             'categories' => $categories,
         ]);
+    }
+
+    public function storeCategory(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'parent_id' => 'nullable|exists:resource_categories,id',
+            'is_active' => 'boolean',
+        ]);
+
+        $validated['slug'] = Str::slug($validated['name']);
+
+        // Ensure unique slug
+        $originalSlug = $validated['slug'];
+        $counter = 1;
+        while (ResourceCategory::where('slug', $validated['slug'])->exists()) {
+            $validated['slug'] = $originalSlug . '-' . $counter;
+            $counter++;
+        }
+
+        ResourceCategory::create($validated);
+
+        return redirect()->route('resources.categories')
+            ->with('success', 'Categorie creată cu succes.');
+    }
+
+    public function updateCategory(Request $request, ResourceCategory $category): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'parent_id' => 'nullable|exists:resource_categories,id',
+            'is_active' => 'boolean',
+        ]);
+
+        $validated['slug'] = Str::slug($validated['name']);
+
+        // Ensure unique slug (excluding current category)
+        $originalSlug = $validated['slug'];
+        $counter = 1;
+        while (ResourceCategory::where('slug', $validated['slug'])->where('id', '!=', $category->id)->exists()) {
+            $validated['slug'] = $originalSlug . '-' . $counter;
+            $counter++;
+        }
+
+        $category->update($validated);
+
+        return redirect()->route('resources.categories')
+            ->with('success', 'Categorie actualizată cu succes.');
+    }
+
+    public function destroyCategory(ResourceCategory $category): RedirectResponse
+    {
+        if ($category->resources()->count() > 0) {
+            return redirect()->route('resources.categories')
+                ->with('error', 'Nu se poate șterge o categorie care are resurse asociate.');
+        }
+
+        $category->delete();
+
+        return redirect()->route('resources.categories')
+            ->with('success', 'Categorie ștearsă cu succes.');
     }
 }

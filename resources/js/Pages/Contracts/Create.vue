@@ -98,9 +98,11 @@ const paymentOptions = [
                                     id="contract_number"
                                     v-model="form.contract_number"
                                     type="text"
-                                    class="mt-1 block w-full"
+                                    class="mt-1 block w-full bg-gray-50"
                                     required
+                                    readonly
                                 />
+                                <p class="mt-1 text-xs text-gray-500">Generat automat. Contactați administratorul pentru modificări.</p>
                                 <InputError :message="form.errors.contract_number" class="mt-2" />
                             </div>
 

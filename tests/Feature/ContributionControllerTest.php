@@ -375,11 +375,82 @@ class ContributionControllerTest extends TestCase
             ->put(route('contributions.update', $contribution), [
                 'contribution_type_id' => $this->sponsorizareType->id,
                 'contract_id' => null,
+                'amount' => 1000,
                 'currency' => 'RON',
                 'contribution_date' => $contribution->contribution_date->format('Y-m-d'),
                 'status' => 'received',
             ])
             ->assertSessionHasNoErrors();
+    }
+
+    // ── Financial Amount Validation ─────────────────────────────
+
+    public function test_store_financial_contribution_requires_amount(): void
+    {
+        $data = [
+            'sponsor_id' => $this->sponsor->id,
+            'contribution_type_id' => $this->donationType->id,
+            'currency' => 'RON',
+            'contribution_date' => '2025-06-15',
+            'status' => 'pending',
+            // amount intentionally omitted
+        ];
+
+        $this->actingAs($this->user)
+            ->post(route('contributions.store'), $data)
+            ->assertSessionHasErrors('amount');
+    }
+
+    public function test_store_financial_contribution_rejects_zero_amount(): void
+    {
+        $data = [
+            'sponsor_id' => $this->sponsor->id,
+            'contribution_type_id' => $this->donationType->id,
+            'amount' => 0,
+            'currency' => 'RON',
+            'contribution_date' => '2025-06-15',
+            'status' => 'pending',
+        ];
+
+        $this->actingAs($this->user)
+            ->post(route('contributions.store'), $data)
+            ->assertSessionHasErrors('amount');
+    }
+
+    public function test_store_non_financial_contribution_allows_no_amount(): void
+    {
+        $nonFinancialType = ContributionType::factory()->nonFinancial()->create();
+
+        $data = [
+            'sponsor_id' => $this->sponsor->id,
+            'contribution_type_id' => $nonFinancialType->id,
+            'currency' => 'RON',
+            'contribution_date' => '2025-06-15',
+            'status' => 'pending',
+            // amount intentionally omitted
+        ];
+
+        $this->actingAs($this->user)
+            ->post(route('contributions.store'), $data)
+            ->assertSessionHasNoErrors();
+    }
+
+    public function test_update_financial_contribution_requires_amount(): void
+    {
+        $contribution = Contribution::factory()->create([
+            'contribution_type_id' => $this->donationType->id,
+            'amount' => 500,
+        ]);
+
+        $this->actingAs($this->user)
+            ->put(route('contributions.update', $contribution), [
+                'contribution_type_id' => $this->donationType->id,
+                'currency' => 'RON',
+                'contribution_date' => $contribution->contribution_date->format('Y-m-d'),
+                'status' => 'received',
+                // amount intentionally omitted
+            ])
+            ->assertSessionHasErrors('amount');
     }
 
     // ── Destroy ────────────────────────────────────────────────

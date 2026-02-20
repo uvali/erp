@@ -84,12 +84,21 @@ class ContributionController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        // Determine if this is a financial contribution type to require amount
+        $amountRule = 'nullable|numeric|min:0';
+        if ($request->contribution_type_id) {
+            $contributionType = ContributionType::find($request->contribution_type_id);
+            if ($contributionType && $contributionType->category === 'financial') {
+                $amountRule = 'required|numeric|min:0.01';
+            }
+        }
+
         $validated = $request->validate([
             'sponsor_id' => 'nullable|exists:sponsors,id',
             'contract_id' => 'nullable|exists:contracts,id',
             'contribution_type_id' => 'required|exists:contribution_types,id',
             'payment_method_id' => 'nullable|exists:payment_methods,id',
-            'amount' => 'nullable|numeric|min:0',
+            'amount' => $amountRule,
             'currency' => 'required|string|size:3',
             'description' => 'nullable|string',
             'contribution_date' => 'required|date',
@@ -140,12 +149,21 @@ class ContributionController extends Controller
 
     public function update(Request $request, Contribution $contribution): RedirectResponse
     {
+        // Determine if this is a financial contribution type to require amount
+        $amountRule = 'nullable|numeric|min:0';
+        if ($request->contribution_type_id) {
+            $contributionType = ContributionType::find($request->contribution_type_id);
+            if ($contributionType && $contributionType->category === 'financial') {
+                $amountRule = 'required|numeric|min:0.01';
+            }
+        }
+
         $validated = $request->validate([
             'sponsor_id' => 'nullable|exists:sponsors,id',
             'contract_id' => 'nullable|exists:contracts,id',
             'contribution_type_id' => 'required|exists:contribution_types,id',
             'payment_method_id' => 'nullable|exists:payment_methods,id',
-            'amount' => 'nullable|numeric|min:0',
+            'amount' => $amountRule,
             'currency' => 'required|string|size:3',
             'description' => 'nullable|string',
             'contribution_date' => 'required|date',

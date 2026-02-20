@@ -113,6 +113,26 @@ class SponsorController extends Controller
 
     public function destroy(Sponsor $sponsor): RedirectResponse
     {
+        // Verifică contracte active
+        $activeContracts = $sponsor->contracts()
+            ->whereIn('status', ['active', 'pending_signature', 'draft'])
+            ->count();
+
+        if ($activeContracts > 0) {
+            return redirect()->route('sponsors.show', $sponsor)
+                ->with('error', "Nu se poate șterge sponsorul \"{$sponsor->name}\" deoarece are {$activeContracts} contract(e) active. Finalizați sau anulați contractele mai întâi.");
+        }
+
+        // Verifică contribuții cu status activ (pending/pledged)
+        $activeContributions = $sponsor->contributions()
+            ->whereIn('status', ['pending', 'pledged'])
+            ->count();
+
+        if ($activeContributions > 0) {
+            return redirect()->route('sponsors.show', $sponsor)
+                ->with('error', "Nu se poate șterge sponsorul \"{$sponsor->name}\" deoarece are {$activeContributions} contribuție(ii) în așteptare. Procesați contribuțiile mai întâi.");
+        }
+
         $sponsor->delete();
 
         return redirect()->route('sponsors.index')
