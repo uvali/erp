@@ -97,7 +97,7 @@ class TeamController extends Controller
 
         $team->update($validated);
 
-        return redirect()->route('teams.show', $team)
+        return redirect()->route('teams.index')
             ->with('success', 'Echipă actualizată cu succes.');
     }
 

@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Employee;
 use App\Models\Team;
-use App\Models\Leave;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
@@ -57,31 +56,23 @@ class EmployeeController extends Controller
             'last_name' => 'required|string|max:255',
             'email' => 'required|email|unique:employees,email',
             'phone' => 'nullable|string|max:50',
-            'address' => 'nullable|string',
-            'birth_date' => 'nullable|date',
-            'cnp' => 'nullable|string|size:13',
             'type' => 'required|in:employee,volunteer,contractor',
             'position' => 'required|string|max:255',
             'team_id' => 'nullable|exists:teams,id',
             'hire_date' => 'required|date',
-            'salary' => 'nullable|numeric|min:0',
-            'currency' => 'required|string|size:3',
             'contract_type' => 'required|in:full_time,part_time,volunteer,project',
-            'hours_per_week' => 'nullable|integer|min:1|max:168',
             'status' => 'required|in:active,inactive,on_leave',
-            'skills' => 'nullable|string',
-            'notes' => 'nullable|string',
         ]);
 
         $employee = Employee::create($validated);
 
-        return redirect()->route('employees.show', $employee)
+        return redirect()->route('employees.index')
             ->with('success', 'Angajat creat cu succes.');
     }
 
     public function show(Employee $employee): Response
     {
-        $employee->load(['primaryTeam', 'teams', 'performanceReviews.reviewer', 'leaves', 'leadsTeams']);
+        $employee->load(['primaryTeam', 'teams', 'performanceReviews.reviewer', 'leadsTeams']);
 
         return Inertia::render('HR/Employees/Show', [
             'employee' => $employee,
@@ -103,26 +94,17 @@ class EmployeeController extends Controller
             'last_name' => 'required|string|max:255',
             'email' => 'required|email|unique:employees,email,' . $employee->id,
             'phone' => 'nullable|string|max:50',
-            'address' => 'nullable|string',
-            'birth_date' => 'nullable|date',
-            'cnp' => 'nullable|string|size:13',
             'type' => 'required|in:employee,volunteer,contractor',
             'position' => 'required|string|max:255',
             'team_id' => 'nullable|exists:teams,id',
             'hire_date' => 'required|date',
-            'end_date' => 'nullable|date|after:hire_date',
-            'salary' => 'nullable|numeric|min:0',
-            'currency' => 'required|string|size:3',
             'contract_type' => 'required|in:full_time,part_time,volunteer,project',
-            'hours_per_week' => 'nullable|integer|min:1|max:168',
             'status' => 'required|in:active,inactive,on_leave',
-            'skills' => 'nullable|string',
-            'notes' => 'nullable|string',
         ]);
 
         $employee->update($validated);
 
-        return redirect()->route('employees.show', $employee)
+        return redirect()->route('employees.index')
             ->with('success', 'Angajat actualizat cu succes.');
     }
 
@@ -132,66 +114,5 @@ class EmployeeController extends Controller
 
         return redirect()->route('employees.index')
             ->with('success', 'Angajat șters cu succes.');
-    }
-
-    public function leaves(): Response
-    {
-        $leaves = Leave::with(['employee', 'approvedBy'])
-            ->latest()
-            ->paginate(15);
-
-        $pendingLeaves = Leave::with('employee')
-            ->where('status', 'pending')
-            ->get();
-
-        return Inertia::render('HR/Leaves/Index', [
-            'leaves' => $leaves,
-            'pendingLeaves' => $pendingLeaves,
-        ]);
-    }
-
-    public function storeLeave(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'employee_id' => 'required|exists:employees,id',
-            'type' => 'required|in:vacation,sick,personal,unpaid,other',
-            'start_date' => 'required|date',
-            'end_date' => 'required|date|after_or_equal:start_date',
-            'reason' => 'nullable|string',
-            'notes' => 'nullable|string',
-        ]);
-
-        $startDate = \Carbon\Carbon::parse($validated['start_date']);
-        $endDate = \Carbon\Carbon::parse($validated['end_date']);
-        $validated['days'] = $startDate->diffInDays($endDate) + 1;
-
-        Leave::create($validated);
-
-        return redirect()->route('hr.leaves')
-            ->with('success', 'Cerere de concediu înregistrată.');
-    }
-
-    public function approveLeave(Leave $leave): RedirectResponse
-    {
-        $leave->update([
-            'status' => 'approved',
-            'approved_by' => auth()->id(),
-            'approved_at' => now(),
-        ]);
-
-        return redirect()->route('hr.leaves')
-            ->with('success', 'Concediu aprobat.');
-    }
-
-    public function rejectLeave(Leave $leave): RedirectResponse
-    {
-        $leave->update([
-            'status' => 'rejected',
-            'approved_by' => auth()->id(),
-            'approved_at' => now(),
-        ]);
-
-        return redirect()->route('hr.leaves')
-            ->with('success', 'Concediu respins.');
     }
 }

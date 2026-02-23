@@ -45,7 +45,7 @@ const removeMember = (employeeId) => {
                                 <Link :href="route('employees.show', member.id)" class="font-medium text-gray-900 hover:text-indigo-600">
                                     {{ member.first_name }} {{ member.last_name }}
                                 </Link>
-                                <p class="text-sm text-gray-500">{{ member.position }}</p>
+                                <p class="text-sm text-gray-500">{{ member.position }}<span v-if="member.pivot?.role"> · {{ member.pivot.role }}</span></p>
                             </div>
                         </div>
                         <button @click="removeMember(member.id)" class="text-red-600 hover:text-red-800 text-sm">Elimină</button>

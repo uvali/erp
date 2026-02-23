@@ -214,7 +214,7 @@ const statusColors = {
                                 <div class="mt-2 sm:flex sm:justify-between">
                                     <div class="sm:flex">
                                         <p class="flex items-center text-sm text-gray-500">
-                                            {{ task.assignee?.name || 'Neatribuit' }}
+                                            {{ task.assignee ? (task.assignee.first_name + ' ' + task.assignee.last_name) : 'Neatribuit' }}
                                         </p>
                                     </div>
                                     <div class="mt-2 flex items-center text-sm text-gray-500 sm:mt-0">
@@ -248,9 +248,12 @@ const statusColors = {
                                     </div>
                                 </div>
                                 <div class="mt-2 sm:flex sm:justify-between">
-                                    <div class="sm:flex">
+                                    <div class="sm:flex flex-col gap-0.5">
                                         <p class="text-sm text-gray-500">
                                             {{ contribution.contribution_type?.name }}
+                                        </p>
+                                        <p v-if="contribution.contribution_type?.category === 'non_financial' && contribution.description" class="text-sm text-gray-700 italic">
+                                            {{ contribution.description }}
                                         </p>
                                     </div>
                                     <div class="mt-2 flex items-center text-sm text-gray-500 sm:mt-0">

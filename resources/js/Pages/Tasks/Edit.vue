@@ -6,7 +6,7 @@ import SecondaryButton from '@/Components/SecondaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
-const props = defineProps({ task: Object, categories: Array, teams: Array, users: Array, parentTasks: Array });
+const props = defineProps({ task: Object, categories: Array, teams: Array, employees: Array, parentTasks: Array });
 
 const form = useForm({
     title: props.task.title,
@@ -16,8 +16,8 @@ const form = useForm({
     team_id: props.task.team_id || '',
     priority: props.task.priority,
     status: props.task.status,
-    start_date: props.task.start_date || '',
-    due_date: props.task.due_date || '',
+    start_date: props.task.start_date?.substring(0, 10) || '',
+    due_date: props.task.due_date?.substring(0, 10) || '',
     estimated_hours: props.task.estimated_hours || '',
     actual_hours: props.task.actual_hours || '',
     parent_id: props.task.parent_id || '',
@@ -52,7 +52,7 @@ const submit = () => form.put(route('tasks.update', props.task.id));
                             <InputLabel for="assigned_to" value="Atribuit" />
                             <select id="assigned_to" v-model="form.assigned_to" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                 <option value="">Neatribuit</option>
-                                <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
+                                <option v-for="emp in employees" :key="emp.id" :value="emp.id">{{ emp.first_name }} {{ emp.last_name }}</option>
                             </select>
                         </div>
 
@@ -84,7 +84,7 @@ const submit = () => form.put(route('tasks.update', props.task.id));
                     </div>
 
                     <div class="flex items-center justify-end gap-4 pt-4 border-t">
-                        <Link :href="route('tasks.show', task.id)"><SecondaryButton type="button">Anulează</SecondaryButton></Link>
+                        <Link :href="route('tasks.index')"><SecondaryButton type="button">Anulează</SecondaryButton></Link>
                         <PrimaryButton :disabled="form.processing">Salvează</PrimaryButton>
                     </div>
                 </form>

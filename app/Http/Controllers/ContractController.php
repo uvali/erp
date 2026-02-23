@@ -142,7 +142,7 @@ class ContractController extends Controller
 
         $contract->update($validated);
 
-        return redirect()->route('contracts.show', $contract)
+        return redirect()->route('contracts.index')
             ->with('success', 'Contract actualizat cu succes.');
     }
 

@@ -55,7 +55,7 @@ const submit = () => form.put(route('teams.update', props.team.id));
                         </div>
                     </div>
                     <div class="flex items-center justify-end gap-4 pt-4 border-t">
-                        <Link :href="route('teams.show', team.id)"><SecondaryButton type="button">Anulează</SecondaryButton></Link>
+                        <Link :href="route('teams.index')"><SecondaryButton type="button">Anulează</SecondaryButton></Link>
                         <PrimaryButton :disabled="form.processing">Salvează</PrimaryButton>
                     </div>
                 </form>

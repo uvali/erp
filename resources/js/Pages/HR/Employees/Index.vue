@@ -5,6 +5,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
+import SecondaryButton from '@/Components/SecondaryButton.vue';
 import { MagnifyingGlassIcon, PlusIcon } from '@heroicons/vue/24/outline';
 
 const props = defineProps({ employees: Object, teams: Array, filters: Object });
@@ -30,7 +31,7 @@ const statusColors = { active: 'bg-green-100 text-green-800', inactive: 'bg-gray
             <div class="flex items-center justify-between">
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">Angajați și Voluntari</h2>
                 <div class="flex gap-2">
-                    <Link :href="route('teams.index')"><SecondaryButton>Echipe</SecondaryButton></Link>
+<Link :href="route('teams.index')"><SecondaryButton>Echipe</SecondaryButton></Link>
                     <Link :href="route('employees.create')">
                         <PrimaryButton><PlusIcon class="h-4 w-4 mr-2" />Adaugă</PrimaryButton>
                     </Link>

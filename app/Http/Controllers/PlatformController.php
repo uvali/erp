@@ -90,7 +90,7 @@ class PlatformController extends Controller
 
         $platform->update($validated);
 
-        return redirect()->route('platforms.show', $platform)
+        return redirect()->route('platforms.index')
             ->with('success', 'Platformă actualizată cu succes.');
     }
 

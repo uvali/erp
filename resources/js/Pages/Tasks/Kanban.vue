@@ -56,7 +56,7 @@ const updateStatus = (taskId, newStatus) => {
                             <Link :href="route('tasks.show', task.id)">
                                 <h4 class="font-medium text-gray-900 text-sm mb-2">{{ task.title }}</h4>
                                 <div class="flex items-center justify-between text-xs text-gray-500">
-                                    <span v-if="task.assignee">{{ task.assignee.name }}</span>
+                                    <span v-if="task.assignee">{{ task.assignee.first_name }} {{ task.assignee.last_name }}</span>
                                     <span v-else class="italic">Neatribuit</span>
                                     <span v-if="task.due_date" :class="new Date(task.due_date) < new Date() ? 'text-red-500' : ''">
                                         {{ new Date(task.due_date).toLocaleDateString('ro-RO') }}

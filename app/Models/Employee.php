@@ -19,34 +19,16 @@ class Employee extends Model
         'last_name',
         'email',
         'phone',
-        'address',
-        'birth_date',
-        'cnp',
         'type',
         'position',
         'team_id',
         'hire_date',
-        'end_date',
-        'salary',
-        'currency',
         'contract_type',
-        'hours_per_week',
         'status',
-        'skills',
-        'notes',
-        'photo_path',
     ];
 
     protected $casts = [
-        'birth_date' => 'date',
         'hire_date' => 'date',
-        'end_date' => 'date',
-        'salary' => 'decimal:2',
-    ];
-
-    protected $hidden = [
-        'cnp',
-        'salary',
     ];
 
     public function user(): BelongsTo
@@ -74,11 +56,6 @@ class Employee extends Model
     public function performanceReviews(): HasMany
     {
         return $this->hasMany(PerformanceReview::class);
-    }
-
-    public function leaves(): HasMany
-    {
-        return $this->hasMany(Leave::class);
     }
 
     public function getFullNameAttribute(): string

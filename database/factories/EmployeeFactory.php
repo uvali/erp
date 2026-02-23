@@ -19,10 +19,7 @@ class EmployeeFactory extends Factory
             'type' => fake()->randomElement(['employee', 'volunteer', 'contractor']),
             'position' => fake()->jobTitle(),
             'hire_date' => fake()->dateTimeBetween('-2 years', 'now'),
-            'salary' => fake()->randomFloat(2, 2000, 10000),
-            'currency' => 'RON',
             'contract_type' => fake()->randomElement(['full_time', 'part_time', 'volunteer', 'project']),
-            'hours_per_week' => fake()->numberBetween(10, 40),
             'status' => 'active',
         ];
     }

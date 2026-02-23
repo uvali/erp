@@ -10,9 +10,9 @@ import { Head, Link, useForm } from '@inertiajs/vue3';
 const props = defineProps({ teams: Array });
 
 const form = useForm({
-    first_name: '', last_name: '', email: '', phone: '', address: '', birth_date: '',
+    first_name: '', last_name: '', email: '', phone: '',
     type: 'employee', position: '', team_id: '', hire_date: new Date().toISOString().split('T')[0],
-    salary: '', currency: 'RON', contract_type: 'full_time', hours_per_week: 40, status: 'active', skills: '', notes: '',
+    contract_type: 'full_time', status: 'active',
 });
 
 const submit = () => form.post(route('employees.store'));

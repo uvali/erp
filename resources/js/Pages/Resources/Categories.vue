@@ -60,7 +60,7 @@ const submit = () => {
 };
 
 const deleteCategory = (category) => {
-    if (confirm(`Sigur dori\u021bi s\u0103 \u0219terge\u021bi categoria "${category.name}"?`)) {
+    if (confirm(`Sigur doriți să ștergeți categoria "${category.name}"?`)) {
         router.delete(route('resources.categories.destroy', category.id));
     }
 };
@@ -82,7 +82,7 @@ const parentCategories = (excludeId = null) => {
                         <SecondaryButton>Resurse</SecondaryButton>
                     </Link>
                     <PrimaryButton @click="openCreateModal">
-                        <PlusIcon class="h-4 w-4 mr-2" />Adaug\u0103 Categorie
+                        <PlusIcon class="h-4 w-4 mr-2" />Adaugă Categorie
                     </PrimaryButton>
                 </div>
             </div>
@@ -95,10 +95,10 @@ const parentCategories = (excludeId = null) => {
                         <tr>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nume</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Slug</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Categorie p\u0103rinte</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Categorie părinte</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Resurse</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                            <th class="relative px-6 py-3"><span class="sr-only">Ac\u021biuni</span></th>
+                            <th class="relative px-6 py-3"><span class="sr-only">Acțiuni</span></th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
@@ -112,18 +112,18 @@ const parentCategories = (excludeId = null) => {
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">{{ category.resources_count }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <span :class="[category.is_active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800', 'px-2 inline-flex text-xs leading-5 font-semibold rounded-full']">
-                                    {{ category.is_active ? 'Activ\u0103' : 'Inactiv\u0103' }}
+                                    {{ category.is_active ? 'Activă' : 'Inactivă' }}
                                 </span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                <button @click="openEditModal(category)" class="text-indigo-600 hover:text-indigo-900 mr-3">Editeaz\u0103</button>
+                                <button @click="openEditModal(category)" class="text-indigo-600 hover:text-indigo-900 mr-3">Editează</button>
                                 <button @click="deleteCategory(category)" class="text-red-600 hover:text-red-900">
-                                    \u0218terge
+                                    Șterge
                                 </button>
                             </td>
                         </tr>
                         <tr v-if="categories.length === 0">
-                            <td colspan="6" class="px-6 py-4 text-center text-gray-500">Nu exist\u0103 categorii.</td>
+                            <td colspan="6" class="px-6 py-4 text-center text-gray-500">Nu există categorii.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -134,7 +134,7 @@ const parentCategories = (excludeId = null) => {
         <Modal :show="showModal" @close="showModal = false">
             <div class="p-6">
                 <h3 class="text-lg font-medium text-gray-900 mb-4">
-                    {{ editingCategory ? 'Editeaz\u0103 Categorie' : 'Categorie Nou\u0103' }}
+                    {{ editingCategory ? 'Editează Categorie' : 'Categorie Nouă' }}
                 </h3>
                 <form @submit.prevent="submit" class="space-y-4">
                     <div>
@@ -161,13 +161,13 @@ const parentCategories = (excludeId = null) => {
                     </div>
 
                     <div>
-                        <InputLabel for="parent_id" value="Categorie p\u0103rinte" />
+                        <InputLabel for="parent_id" value="Categorie părinte" />
                         <select
                             id="parent_id"
                             v-model="form.parent_id"
                             class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
                         >
-                            <option value="">F\u0103r\u0103 p\u0103rinte</option>
+                            <option value="">Fără părinte</option>
                             <option
                                 v-for="cat in parentCategories(editingCategory?.id)"
                                 :key="cat.id"
@@ -186,13 +186,13 @@ const parentCategories = (excludeId = null) => {
                             type="checkbox"
                             class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
                         />
-                        <InputLabel for="is_active" value="Activ\u0103" class="ml-2" />
+                        <InputLabel for="is_active" value="Activă" class="ml-2" />
                     </div>
 
                     <div class="flex justify-end gap-3 mt-6">
-                        <SecondaryButton type="button" @click="showModal = false">Anuleaz\u0103</SecondaryButton>
+                        <SecondaryButton type="button" @click="showModal = false">Anulează</SecondaryButton>
                         <PrimaryButton type="submit" :disabled="form.processing">
-                            {{ editingCategory ? 'Actualizeaz\u0103' : 'Salveaz\u0103' }}
+                            {{ editingCategory ? 'Actualizează' : 'Salvează' }}
                         </PrimaryButton>
                     </div>
                 </form>

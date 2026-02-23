@@ -353,7 +353,7 @@ class ContributionControllerTest extends TestCase
                 'contribution_date' => $contribution->contribution_date->format('Y-m-d'),
                 'status' => 'received',
             ])
-            ->assertRedirect(route('contributions.show', $contribution))
+            ->assertRedirect(route('contributions.index'))
             ->assertSessionHas('success');
 
         $this->assertDatabaseHas('contributions', [

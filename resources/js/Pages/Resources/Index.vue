@@ -5,7 +5,8 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
-import { MagnifyingGlassIcon, PlusIcon } from '@heroicons/vue/24/outline';
+import SecondaryButton from '@/Components/SecondaryButton.vue';
+import { MagnifyingGlassIcon, PlusIcon, TagIcon } from '@heroicons/vue/24/outline';
 
 const props = defineProps({ resources: Object, categories: Array, filters: Object, stats: Object });
 
@@ -34,9 +35,14 @@ const truncateText = (text, maxLength = 30) => {
         <template #header>
             <div class="flex items-center justify-between">
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">Resurse</h2>
-                <Link :href="route('resources.create')">
-                    <PrimaryButton><PlusIcon class="h-4 w-4 mr-2" />Adaugă Resursă</PrimaryButton>
-                </Link>
+                <div class="flex gap-2">
+                    <Link :href="route('resources.categories')">
+                        <SecondaryButton><TagIcon class="h-4 w-4 mr-2" />Categorii</SecondaryButton>
+                    </Link>
+                    <Link :href="route('resources.create')">
+                        <PrimaryButton><PlusIcon class="h-4 w-4 mr-2" />Adaugă Resursă</PrimaryButton>
+                    </Link>
+                </div>
             </div>
         </template>
 

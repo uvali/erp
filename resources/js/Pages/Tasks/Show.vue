@@ -114,7 +114,7 @@ const statusColors = { todo: 'bg-gray-100 text-gray-800', in_progress: 'bg-blue-
                             </div>
                             <div>
                                 <dt class="text-sm font-medium text-gray-500">Atribuit</dt>
-                                <dd class="mt-1 text-sm text-gray-900">{{ task.assignee?.name || 'Neatribuit' }}</dd>
+                                <dd class="mt-1 text-sm text-gray-900">{{ task.assignee ? (task.assignee.first_name + ' ' + task.assignee.last_name) : 'Neatribuit' }}</dd>
                             </div>
                             <div>
                                 <dt class="text-sm font-medium text-gray-500">Echipă</dt>

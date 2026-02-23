@@ -318,7 +318,7 @@ const paymentOptions = [
 
                 <!-- Actions -->
                 <div class="flex justify-end gap-3">
-                    <Link :href="route('contracts.show', contract.id)">
+                    <Link :href="route('contracts.index')">
                         <SecondaryButton type="button">Anulează</SecondaryButton>
                     </Link>
                     <PrimaryButton type="submit" :disabled="form.processing">

@@ -53,7 +53,7 @@ const submit = () => form.put(route('services.update', props.service.id));
                         </div>
                     </div>
                     <div class="flex items-center justify-end gap-4 pt-4 border-t">
-                        <Link :href="route('services.show', service.id)"><SecondaryButton type="button">Anulează</SecondaryButton></Link>
+                        <Link :href="route('services.index')"><SecondaryButton type="button">Anulează</SecondaryButton></Link>
                         <PrimaryButton :disabled="form.processing">Salvează</PrimaryButton>
                     </div>
                 </form>

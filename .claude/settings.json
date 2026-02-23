@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "FILE=$(echo '$CLAUDE_TOOL_INPUT' | jq -r '.path'); EXT=${FILE##*.}; if [ \"$EXT\" = \"php\" ]; then php -l \"$FILE\"; elif [ \"$EXT\" = \"js\" ]; then npx eslint \"$FILE\" --quiet 2>/dev/null || true; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

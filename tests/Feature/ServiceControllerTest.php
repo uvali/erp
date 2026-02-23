@@ -297,7 +297,7 @@ class ServiceControllerTest extends TestCase
                 'status' => 'active',
                 'currency' => 'EUR',
             ])
-            ->assertRedirect(route('services.show', $service))
+            ->assertRedirect(route('services.index'))
             ->assertSessionHas('success');
 
         $this->assertDatabaseHas('services', [

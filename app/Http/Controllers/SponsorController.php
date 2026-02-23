@@ -107,7 +107,7 @@ class SponsorController extends Controller
 
         $sponsor->update($validated);
 
-        return redirect()->route('sponsors.show', $sponsor)
+        return redirect()->route('sponsors.index')
             ->with('success', 'Sponsor actualizat cu succes.');
     }
 

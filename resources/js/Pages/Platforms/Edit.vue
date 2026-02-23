@@ -84,7 +84,7 @@ const submit = () => {
                     </div>
 
                     <div class="flex items-center justify-end gap-4 pt-4 border-t">
-                        <Link :href="route('platforms.show', platform.id)">
+                        <Link :href="route('platforms.index')">
                             <SecondaryButton type="button">Anulează</SecondaryButton>
                         </Link>
                         <PrimaryButton :disabled="form.processing">Salvează</PrimaryButton>

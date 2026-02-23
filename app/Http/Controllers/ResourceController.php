@@ -121,7 +121,7 @@ class ResourceController extends Controller
 
         $resource->update($validated);
 
-        return redirect()->route('resources.show', $resource)
+        return redirect()->route('resources.index')
             ->with('success', 'Resursă actualizată cu succes.');
     }
 

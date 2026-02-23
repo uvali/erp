@@ -278,7 +278,7 @@ class PlatformControllerTest extends TestCase
                 'type' => 'social_media',
                 'status' => 'maintenance',
             ])
-            ->assertRedirect(route('platforms.show', $platform))
+            ->assertRedirect(route('platforms.index'))
             ->assertSessionHas('success');
 
         $this->assertDatabaseHas('platforms', [

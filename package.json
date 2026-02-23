@@ -23,6 +23,8 @@
     "dependencies": {
         "@vueuse/core": "^10.9.0",
         "chart.js": "^4.4.2",
+        "docx": "^9.5.3",
+        "puppeteer": "^24.37.5",
         "vue-chartjs": "^5.3.1"
     }
 }

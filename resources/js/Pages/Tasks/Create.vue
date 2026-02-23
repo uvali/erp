@@ -10,7 +10,7 @@ import { Head, Link, useForm } from '@inertiajs/vue3';
 const props = defineProps({
     categories: Array,
     teams: Array,
-    users: Array,
+    employees: Array,
     parentTasks: Array,
 });
 
@@ -69,7 +69,7 @@ const submit = () => {
                             <InputLabel for="assigned_to" value="Atribuit" />
                             <select id="assigned_to" v-model="form.assigned_to" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                 <option value="">Neatribuit</option>
-                                <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }}</option>
+                                <option v-for="emp in employees" :key="emp.id" :value="emp.id">{{ emp.first_name }} {{ emp.last_name }}</option>
                             </select>
                         </div>
 

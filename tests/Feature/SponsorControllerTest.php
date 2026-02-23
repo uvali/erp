@@ -337,7 +337,7 @@ class SponsorControllerTest extends TestCase
                 'supporter_type_id' => $this->supporterType->id,
                 'status' => 'active',
             ])
-            ->assertRedirect(route('sponsors.show', $sponsor))
+            ->assertRedirect(route('sponsors.index'))
             ->assertSessionHas('success');
 
         $this->assertDatabaseHas('sponsors', [

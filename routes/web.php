@@ -67,10 +67,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('resources', ResourceController::class);
 
     // HR - Employees
-    Route::get('hr/leaves', [EmployeeController::class, 'leaves'])->name('hr.leaves');
-    Route::post('hr/leaves', [EmployeeController::class, 'storeLeave'])->name('hr.leaves.store');
-    Route::post('hr/leaves/{leave}/approve', [EmployeeController::class, 'approveLeave'])->name('hr.leaves.approve');
-    Route::post('hr/leaves/{leave}/reject', [EmployeeController::class, 'rejectLeave'])->name('hr.leaves.reject');
     Route::get('hr/employees', fn () => redirect()->route('employees.index'))->name('hr.employees.redirect');
     Route::resource('employees', EmployeeController::class);
 

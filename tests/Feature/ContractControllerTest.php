@@ -361,7 +361,7 @@ class ContractControllerTest extends TestCase
                 'payment_schedule' => $contract->payment_schedule,
                 'status' => $contract->status,
             ])
-            ->assertRedirect(route('contracts.show', $contract))
+            ->assertRedirect(route('contracts.index'))
             ->assertSessionHas('success');
 
         $this->assertDatabaseHas('contracts', [

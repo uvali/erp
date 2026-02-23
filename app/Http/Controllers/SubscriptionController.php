@@ -131,7 +131,7 @@ class SubscriptionController extends Controller
 
         $subscription->update($validated);
 
-        return redirect()->route('subscriptions.show', $subscription)
+        return redirect()->route('subscriptions.index')
             ->with('success', 'Abonament actualizat cu succes.');
     }
 

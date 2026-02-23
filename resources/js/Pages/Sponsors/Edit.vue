@@ -23,8 +23,8 @@ const form = useForm({
     fiscal_code: props.sponsor.fiscal_code || '',
     registration_number: props.sponsor.registration_number || '',
     notes: props.sponsor.notes || '',
-    partnership_start: props.sponsor.partnership_start || '',
-    partnership_end: props.sponsor.partnership_end || '',
+    partnership_start: props.sponsor.partnership_start ? props.sponsor.partnership_start.substring(0, 10) : '',
+    partnership_end: props.sponsor.partnership_end ? props.sponsor.partnership_end.substring(0, 10) : '',
     status: props.sponsor.status,
 });
 
@@ -147,7 +147,7 @@ const submit = () => {
                     </div>
 
                     <div class="flex items-center justify-end gap-4 pt-4 border-t">
-                        <Link :href="route('sponsors.show', sponsor.id)">
+                        <Link :href="route('sponsors.index')">
                             <SecondaryButton type="button">Anulează</SecondaryButton>
                         </Link>
                         <PrimaryButton :disabled="form.processing">Salvează</PrimaryButton>

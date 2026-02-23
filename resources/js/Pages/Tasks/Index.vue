@@ -5,7 +5,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
-import { MagnifyingGlassIcon, PlusIcon, Squares2X2Icon } from '@heroicons/vue/24/outline';
+import { MagnifyingGlassIcon, PlusIcon, Squares2X2Icon, TagIcon } from '@heroicons/vue/24/outline';
 
 const props = defineProps({
     tasks: Object,
@@ -55,6 +55,9 @@ const statusColors = {
             <div class="flex items-center justify-between">
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">Sarcini</h2>
                 <div class="flex gap-2">
+                    <Link :href="route('tasks.categories')">
+                        <SecondaryButton><TagIcon class="h-4 w-4 mr-2" />Categorii</SecondaryButton>
+                    </Link>
                     <Link :href="route('tasks.kanban')">
                         <SecondaryButton><Squares2X2Icon class="h-4 w-4 mr-2" />Kanban</SecondaryButton>
                     </Link>
@@ -115,7 +118,7 @@ const statusColors = {
                                 </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                {{ task.assignee?.name || 'Neatribuit' }}
+                                {{ task.assignee ? (task.assignee.first_name + ' ' + task.assignee.last_name) : 'Neatribuit' }}
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <span :class="[priorityColors[task.priority], 'px-2 inline-flex text-xs leading-5 font-semibold rounded-full']">

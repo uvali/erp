@@ -6,6 +6,7 @@ use App\Models\Task;
 use App\Models\TaskCategory;
 use App\Models\TaskComment;
 use App\Models\Team;
+use App\Models\Employee;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
@@ -48,7 +49,7 @@ class TaskController extends Controller
             'tasks' => $tasks,
             'categories' => TaskCategory::where('is_active', true)->get(),
             'teams' => Team::where('is_active', true)->get(['id', 'name']),
-            'users' => User::all(['id', 'name']),
+            'employees' => Employee::where('status', 'active')->get(['id', 'first_name', 'last_name']),
             'filters' => $request->only(['search', 'status', 'priority', 'category', 'assignee', 'team']),
         ]);
     }
@@ -69,7 +70,7 @@ class TaskController extends Controller
             'tasks' => $tasks,
             'teams' => Team::where('is_active', true)->get(['id', 'name']),
             'categories' => TaskCategory::where('is_active', true)->get(),
-            'users' => User::all(['id', 'name']),
+            'employees' => Employee::where('status', 'active')->get(['id', 'first_name', 'last_name']),
             'filters' => $request->only(['team']),
         ]);
     }
@@ -79,7 +80,7 @@ class TaskController extends Controller
         return Inertia::render('Tasks/Create', [
             'categories' => TaskCategory::where('is_active', true)->get(),
             'teams' => Team::where('is_active', true)->get(['id', 'name']),
-            'users' => User::all(['id', 'name']),
+            'employees' => Employee::where('status', 'active')->get(['id', 'first_name', 'last_name']),
             'parentTasks' => Task::whereNull('parent_id')
                 ->whereNotIn('status', ['completed', 'cancelled'])
                 ->get(['id', 'title']),
@@ -92,7 +93,7 @@ class TaskController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'category_id' => 'nullable|exists:task_categories,id',
-            'assigned_to' => 'nullable|exists:users,id',
+            'assigned_to' => 'nullable|exists:employees,id',
             'team_id' => 'nullable|exists:teams,id',
             'priority' => 'required|in:low,medium,high,urgent',
             'status' => 'required|in:todo,in_progress,review,completed,cancelled',
@@ -128,7 +129,7 @@ class TaskController extends Controller
         return Inertia::render('Tasks/Show', [
             'task' => $task,
             'categories' => TaskCategory::where('is_active', true)->get(),
-            'users' => User::all(['id', 'name']),
+            'employees' => Employee::where('status', 'active')->get(['id', 'first_name', 'last_name']),
         ]);
     }
 
@@ -138,7 +139,7 @@ class TaskController extends Controller
             'task' => $task,
             'categories' => TaskCategory::where('is_active', true)->get(),
             'teams' => Team::where('is_active', true)->get(['id', 'name']),
-            'users' => User::all(['id', 'name']),
+            'employees' => Employee::where('status', 'active')->get(['id', 'first_name', 'last_name']),
             'parentTasks' => Task::whereNull('parent_id')
                 ->where('id', '!=', $task->id)
                 ->whereNotIn('status', ['completed', 'cancelled'])
@@ -152,7 +153,7 @@ class TaskController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'category_id' => 'nullable|exists:task_categories,id',
-            'assigned_to' => 'nullable|exists:users,id',
+            'assigned_to' => 'nullable|exists:employees,id',
             'team_id' => 'nullable|exists:teams,id',
             'priority' => 'required|in:low,medium,high,urgent',
             'status' => 'required|in:todo,in_progress,review,completed,cancelled',
@@ -169,7 +170,7 @@ class TaskController extends Controller
 
         $task->update($validated);
 
-        return redirect()->route('tasks.show', $task)
+        return redirect()->route('tasks.index')
             ->with('success', 'Sarcină actualizată cu succes.');
     }
 

@@ -415,7 +415,7 @@ class SubscriptionControllerTest extends TestCase
                 'start_date' => $subscription->start_date->format('Y-m-d'),
                 'status' => 'active',
             ])
-            ->assertRedirect(route('subscriptions.show', $subscription))
+            ->assertRedirect(route('subscriptions.index'))
             ->assertSessionHas('success');
 
         $this->assertDatabaseHas('service_subscriptions', [

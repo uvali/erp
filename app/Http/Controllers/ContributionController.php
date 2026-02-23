@@ -176,7 +176,7 @@ class ContributionController extends Controller
 
         $contribution->update($validated);
 
-        return redirect()->route('contributions.show', $contribution)
+        return redirect()->route('contributions.index')
             ->with('success', 'Contribuție actualizată cu succes.');
     }
 
