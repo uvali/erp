@@ -102,9 +102,13 @@ class ContractController extends Controller
 
     public function edit(Contract $contract): Response
     {
+        $sponsors = Sponsor::where('status', 'active')
+            ->orWhere('id', $contract->sponsor_id)
+            ->get(['id', 'name', 'company_name']);
+
         return Inertia::render('Contracts/Edit', [
             'contract' => $contract,
-            'sponsors' => Sponsor::where('status', 'active')->get(['id', 'name', 'company_name']),
+            'sponsors' => $sponsors,
         ]);
     }
 

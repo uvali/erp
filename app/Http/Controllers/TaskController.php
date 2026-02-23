@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Task;
 use App\Models\TaskCategory;
 use App\Models\TaskComment;
+use App\Models\TaskTimeEntry;
 use App\Models\Team;
 use App\Models\Employee;
 use App\Models\User;
@@ -284,5 +285,29 @@ class TaskController extends Controller
 
         return redirect()->route('tasks.categories')
             ->with('success', 'Categorie ștearsă cu succes.');
+    }
+
+    public function storeTimeEntry(Request $request, Task $task): RedirectResponse
+    {
+        $validated = $request->validate([
+            'started_at' => 'required|date',
+            'ended_at' => 'required|date|after:started_at',
+            'description' => 'nullable|string',
+        ]);
+
+        $validated['user_id'] = auth()->id();
+
+        $task->timeEntries()->create($validated);
+
+        return back()->with('success', 'Timp înregistrat cu succes.');
+    }
+
+    public function destroyTimeEntry(Task $task, TaskTimeEntry $entry): RedirectResponse
+    {
+        abort_if($entry->task_id !== $task->id, 404);
+
+        $entry->delete();
+
+        return back()->with('success', 'Înregistrare ștearsă cu succes.');
     }
 }

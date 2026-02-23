@@ -11,6 +11,7 @@ use App\Http\Controllers\ResourceController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\PerformanceReviewController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PlatformController;
@@ -68,6 +69,9 @@ Route::middleware('auth')->group(function () {
 
     // HR - Employees
     Route::get('hr/employees', fn () => redirect()->route('employees.index'))->name('hr.employees.redirect');
+    Route::post('employees/{employee}/reviews', [PerformanceReviewController::class, 'store'])->name('employees.reviews.store');
+    Route::put('employees/{employee}/reviews/{review}', [PerformanceReviewController::class, 'update'])->name('employees.reviews.update');
+    Route::delete('employees/{employee}/reviews/{review}', [PerformanceReviewController::class, 'destroy'])->name('employees.reviews.destroy');
     Route::resource('employees', EmployeeController::class);
 
     // HR - Teams
@@ -83,6 +87,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('tasks/categories/{category}', [TaskController::class, 'destroyCategory'])->name('tasks.categories.destroy');
     Route::patch('tasks/{task}/status', [TaskController::class, 'updateStatus'])->name('tasks.update-status');
     Route::post('tasks/{task}/comments', [TaskController::class, 'addComment'])->name('tasks.comments.store');
+    Route::post('tasks/{task}/time-entries', [TaskController::class, 'storeTimeEntry'])->name('tasks.time-entries.store');
+    Route::delete('tasks/{task}/time-entries/{entry}', [TaskController::class, 'destroyTimeEntry'])->name('tasks.time-entries.destroy');
     Route::resource('tasks', TaskController::class);
 
     // Profile (for all authenticated users)

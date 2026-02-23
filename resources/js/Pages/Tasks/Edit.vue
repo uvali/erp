@@ -19,7 +19,6 @@ const form = useForm({
     start_date: props.task.start_date?.substring(0, 10) || '',
     due_date: props.task.due_date?.substring(0, 10) || '',
     estimated_hours: props.task.estimated_hours || '',
-    actual_hours: props.task.actual_hours || '',
     parent_id: props.task.parent_id || '',
 });
 
@@ -49,6 +48,14 @@ const submit = () => form.put(route('tasks.update', props.task.id));
                         </div>
 
                         <div>
+                            <InputLabel for="category_id" value="Categorie" />
+                            <select id="category_id" v-model="form.category_id" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                <option value="">Fără categorie</option>
+                                <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
+                            </select>
+                        </div>
+
+                        <div>
                             <InputLabel for="assigned_to" value="Atribuit" />
                             <select id="assigned_to" v-model="form.assigned_to" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                 <option value="">Neatribuit</option>
@@ -57,7 +64,15 @@ const submit = () => form.put(route('tasks.update', props.task.id));
                         </div>
 
                         <div>
-                            <InputLabel for="priority" value="Prioritate" />
+                            <InputLabel for="team_id" value="Echipă" />
+                            <select id="team_id" v-model="form.team_id" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                <option value="">Fără echipă</option>
+                                <option v-for="team in teams" :key="team.id" :value="team.id">{{ team.name }}</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <InputLabel for="priority" value="Prioritate" :required="true" />
                             <select id="priority" v-model="form.priority" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                 <option value="low">Scăzută</option>
                                 <option value="medium">Medie</option>
@@ -67,7 +82,7 @@ const submit = () => form.put(route('tasks.update', props.task.id));
                         </div>
 
                         <div>
-                            <InputLabel for="status" value="Status" />
+                            <InputLabel for="status" value="Status" :required="true" />
                             <select id="status" v-model="form.status" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                 <option value="todo">De făcut</option>
                                 <option value="in_progress">În progres</option>
@@ -78,8 +93,26 @@ const submit = () => form.put(route('tasks.update', props.task.id));
                         </div>
 
                         <div>
+                            <InputLabel for="start_date" value="Data Start" />
+                            <TextInput id="start_date" v-model="form.start_date" type="date" class="mt-1 block w-full" />
+                        </div>
+
+                        <div>
                             <InputLabel for="due_date" value="Termen Limită" />
                             <TextInput id="due_date" v-model="form.due_date" type="date" class="mt-1 block w-full" />
+                        </div>
+
+                        <div>
+                            <InputLabel for="estimated_hours" value="Ore Estimate" />
+                            <TextInput id="estimated_hours" v-model="form.estimated_hours" type="number" min="1" class="mt-1 block w-full" />
+                        </div>
+
+                        <div>
+                            <InputLabel for="parent_id" value="Sarcină Părinte" />
+                            <select id="parent_id" v-model="form.parent_id" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                <option value="">Nicio sarcină părinte</option>
+                                <option v-for="t in parentTasks" :key="t.id" :value="t.id">{{ t.title }}</option>
+                            </select>
                         </div>
                     </div>
 
